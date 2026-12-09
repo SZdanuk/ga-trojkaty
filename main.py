@@ -3,8 +3,13 @@
 #
 # TODO: tu zacznij pisać swój kod :)
 
+
+from functions import losowy_trojkat, losowy_osobnik
 import numpy as np
 from PIL import Image
+import random
+
+
 
 def main():
     obraz = Image.open("cel.png").convert("RGB")
