@@ -67,3 +67,14 @@ def fitness(osobnik, cel):
     roznica = rysunek - cel_int     # różnica dla każdego piksela i koloru naraz
     roznica = roznica ** 2          # kwadrat: znika minus, duże błędy ważą więcej
     return np.sum(roznica)          # jedna liczba: łączny błąd
+    
+def mutuj(osobnik):
+    """Tworzy „mutanta”: kopię osobnika z jednym trójkątem wymienionym na nowy.
+
+    Oryginał zostaje nietknięty, więc jeśli mutant okaże się gorszy,
+    możemy go po prostu wyrzucić i dalej mieć poprzedniego osobnika.
+    """
+    kopia = list(osobnik)           # nowa lista z tymi samymi trójkątami (oryginał bez zmian)
+    i = random.randint(0, 49)       # wylosuj numer trójkąta do podmiany (0–49)
+    kopia[i] = losowy_trojkat()     # wstaw w to miejsce zupełnie nowy losowy trójkąt
+    return kopia
