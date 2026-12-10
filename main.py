@@ -4,7 +4,7 @@
 # TODO: tu zacznij pisać swój kod :)
 
 
-from functions import losowy_trojkat, losowy_osobnik
+from functions import losowy_trojkat, losowy_osobnik, narysuj
 import numpy as np
 from PIL import Image
 import random
@@ -17,6 +17,8 @@ def main():
     print(cel.shape)
     print(cel.dtype)
     print(cel[0, 0])
+    print("------------------")
+    narysuj(losowy_osobnik()).save("test.png")
 
 if __name__ == "__main__":
     main()

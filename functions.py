@@ -1,4 +1,6 @@
 import random
+from PIL import Image, ImageDraw
+
 
 def losowy_trojkat():
     x1 = random.randint(0, 99)
@@ -18,3 +20,12 @@ def losowy_osobnik():
     for i in range(50):
         osobnik.append(losowy_trojkat())
     return osobnik
+
+def narysuj(osobnik):
+    img = Image.new("RGB", (100, 100), (0, 0, 0))
+    draw = ImageDraw.Draw(img, "RGBA")
+        
+    for punkty, kolor in osobnik:
+        draw.polygon(punkty, fill=kolor)
+        
+    return img
