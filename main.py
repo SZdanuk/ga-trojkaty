@@ -26,17 +26,28 @@ def main():
     # --- start: jeden losowy osobnik i jego ocena ---
     najlepszy = losowy_osobnik()                   # najlepszy znaleziony dotąd osobnik
     najlepszy_wynik = fitness(najlepszy, cel)      # jego błąd (im mniej, tym lepiej)
+    klatki = list()                                # pusta lista na klatki animacji (obrazki)
     
     # --- pętla hill climbing ---
-    for krok in range(50000):                      # 50 000 prób poprawy
+    for krok in range(500000):                     # 500 000 prób poprawy
         mutant = mutuj(najlepszy)                  # kopia z jednym podmienionym trójkątem
         wynik = fitness(mutant, cel)               # ocena mutanta
         if wynik < najlepszy_wynik:                # mutant lepszy (mniejszy błąd)?
             najlepszy = mutant                     # tak: zostaje nowym najlepszym
             najlepszy_wynik = wynik                # i zapamiętujemy jego wynik
         # jeśli gorszy, nic nie robimy: mutant przepada
+        # % to reszta z dzielenia, np. 1000 % 500 == 0, a 1234 % 500 == 234;
+        # reszta 0 wychodzi tylko co 500 kroków: 0, 500, 1000, ...
+        if krok % 500 == 0:
+            klatki.append(narysuj(najlepszy))      # zapisz obrazek najlepszego jako kolejną klatkę
     print(najlepszy_wynik)                         # końcowy błąd najlepszego osobnika
     narysuj(najlepszy).save("wynik.png")           # zapisz najlepszy rysunek do pliku
+    # zapis animacji GIF: pierwsza klatka "zabiera" ze sobą resztę
+    # - save_all=True: zapisz wiele klatek, a nie tylko jeden obrazek
+    # - append_images=klatki[1:]: pozostałe klatki (od drugiej do końca)
+    # - duration=100: każda klatka wyświetla się 100 ms (10 klatek na sekundę)
+    # - loop=0: animacja zapętla się w nieskończoność
+    klatki[0].save("ewolucja.gif", save_all=True, append_images=klatki[1:], duration=100, loop=0)
         
         
     # --- linijki testowe z wcześniejszych kroków ---
